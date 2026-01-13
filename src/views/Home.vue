@@ -114,9 +114,8 @@ function verify() {
             <!-- Loved By Developers -->
             <div class="flex items-center gap-4 pt-4">
                <div class="flex -space-x-3">
-                 <img src="https://i.pravatar.cc/100?img=1" alt="User" class="w-10 h-10 rounded-full border-2 border-black" />
-                 <img src="https://i.pravatar.cc/100?img=2" alt="User" class="w-10 h-10 rounded-full border-2 border-black" />
-                 <img src="https://i.pravatar.cc/100?img=3" alt="User" class="w-10 h-10 rounded-full border-2 border-black" />
+                 <img src="https://i.postimg.cc/K8PXd2zK/image.png" alt="User" class="w-10 h-10 rounded-full border-2 border-black" />
+                 <img src="https://github.com/harsh98trivedi.png" alt="User" class="w-10 h-10 rounded-full border-2 border-black" />
                </div>
                <div class="text-xs text-white">
                  <div class="font-bold">Loved by</div>
