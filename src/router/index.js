@@ -10,7 +10,7 @@ const routes = [
     {
         path: '/login',
         name: 'Login',
-        component: () => import('../views/Auth.vue')
+        redirect: '/' // Strict enforcement: /login is not a valid route anymore
     },
     {
         path: '/dashboard',

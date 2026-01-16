@@ -1,10 +1,25 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { ShieldCheck, ArrowRight, MessageCircle, Twitter, Linkedin, Instagram } from 'lucide-vue-next';
+import Auth from './Auth.vue'; // Importing from views folder (sibling)
 
 const router = useRouter()
 const certId = ref('')
+const showLogin = ref(false)
+
+function checkHash() {
+  showLogin.value = window.location.hash === '#login'
+}
+
+onMounted(() => {
+  checkHash()
+  window.addEventListener('hashchange', checkHash)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('hashchange', checkHash)
+})
 
 function verify() {
   if(certId.value) router.push(`/verify/${certId.value}`)
@@ -14,6 +29,11 @@ function verify() {
 <template>
   <div class="min-h-screen bg-black text-white font-mono flex flex-col relative overflow-hidden">
     
+    <!-- Login Overlay -->
+    <div v-if="showLogin" class="fixed inset-0 z-[100] bg-black animate-in fade-in duration-300">
+      <Auth />
+    </div>
+
     <!-- Grid Background -->
     <div class="absolute inset-0 z-0">
       <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f2a15_1px,transparent_1px),linear-gradient(to_bottom,#0f2a15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-40"></div>
@@ -27,9 +47,7 @@ function verify() {
       <div class="text-xl font-bold tracking-widest text-green-500 uppercase flex items-center gap-2">
         <ShieldCheck class="w-6 h-6" /> CertVerify
       </div>
-      <router-link to="/login" class="text-green-500/70 hover:text-green-400 text-sm uppercase tracking-widest border border-green-900 hover:border-green-500 px-4 py-2 rounded transition-all duration-300">
-        Login_Systems
-      </router-link>
+<!-- Login button hidden per request -->
     </header>
 
     <!-- Main Content -->

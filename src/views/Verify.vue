@@ -80,12 +80,14 @@ function download() {
 
     <div v-else class="w-full flex flex-col items-center">
       <!-- Dynamic Template Renderer -->
-       <component :is="currentTemplateComponent" :cert="cert" class="mb-8" />
+      <div class="w-full overflow-x-auto flex justify-center mb-8 px-2 md:px-0">
+          <component :is="currentTemplateComponent" :cert="cert" class="min-w-[300px]" />
+      </div>
       
       <!-- Footer Actions -->
-      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex gap-4">
-        <button @click="verify" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 shadow-md">Share on LinkedIn</button>
-        <button @click="download" class="bg-white border border-slate-300 text-slate-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-50 flex items-center gap-2">
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+        <button @click="verify" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 shadow-md text-center">Share on LinkedIn</button>
+        <button @click="download" class="bg-white border border-slate-300 text-slate-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-50 flex items-center justify-center gap-2">
             Download PDF
         </button>
       </div>

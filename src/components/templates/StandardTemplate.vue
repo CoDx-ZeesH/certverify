@@ -24,27 +24,28 @@ const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${e
     </div>
 
     <!-- Content -->
-    <div class="p-12 text-center">
-      <p class="text-slate-500 text-sm font-semibold uppercase tracking-wide mb-2">This certifies that</p>
-      <h1 class="text-4xl font-extrabold text-slate-800 mb-6">{{ cert.recipient_name }}</h1>
-      <p class="text-slate-500 text-sm font-semibold uppercase tracking-wide mb-2">Has been awarded the credential</p>
-      <h3 class="text-2xl font-bold text-primary mb-4">{{ cert.certificate_templates.title }}</h3>
-      <p class="text-slate-600 mb-8 max-w-xl mx-auto">{{ cert.certificate_templates.description }}</p>
+    <div class="p-6 md:p-12 text-center">
+      <p class="text-slate-500 text-xs md:text-sm font-semibold uppercase tracking-wide mb-1 md:mb-2">This certifies that</p>
+      <!-- Break long names if needed, ensure readable size -->
+      <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 mb-4 md:mb-6 leading-tight break-words">{{ cert.recipient_name }}</h1>
+      <p class="text-slate-500 text-xs md:text-sm font-semibold uppercase tracking-wide mb-1 md:mb-2">Has been awarded the credential</p>
+      <h3 class="text-xl md:text-2xl font-bold text-primary mb-2 md:mb-4">{{ cert.certificate_templates.title }}</h3>
+      <p class="text-slate-600 mb-6 md:mb-8 max-w-xl mx-auto text-sm md:text-base">{{ cert.certificate_templates.description }}</p>
       
-      <div class="flex flex-col md:flex-row justify-between items-center text-left border-t border-slate-100 pt-8 mt-8">
-        <div>
-          <div class="text-xs text-slate-400 uppercase font-bold">Issue Date</div>
-          <div class="text-slate-800 font-medium">{{ new Date(cert.issue_date).toLocaleDateString() }}</div>
+      <div class="flex flex-col md:flex-row justify-between items-center text-left border-t border-slate-100 pt-6 md:pt-8 mt-6 md:mt-8 gap-6 md:gap-0">
+        <div class="text-center md:text-left order-2 md:order-1">
+          <div class="text-[10px] md:text-xs text-slate-400 uppercase font-bold">Issue Date</div>
+          <div class="text-slate-800 font-medium text-sm md:text-base">{{ new Date(cert.issue_date).toLocaleDateString() }}</div>
         </div>
         
-        <div class="text-center">
-           <img :src="qrSrc" class="w-20 h-20 mix-blend-multiply" alt="QR Code" />
-           <div class="text-[10px] text-slate-400 mt-1">Scan to Verify</div>
+        <div class="text-center order-1 md:order-2">
+           <img :src="qrSrc" class="w-24 h-24 md:w-20 md:h-20 mix-blend-multiply" alt="QR Code" />
+           <div class="text-[8px] md:text-[10px] text-slate-400 mt-1">Scan to Verify</div>
         </div>
 
-        <div class="text-right">
-          <div class="text-xs text-slate-400 uppercase font-bold">Credential ID</div>
-          <div class="font-mono text-slate-600 text-sm">{{ cert.id.slice(0,8) }}...</div>
+        <div class="text-center md:text-right order-3">
+          <div class="text-[10px] md:text-xs text-slate-400 uppercase font-bold">Credential ID</div>
+          <div class="font-mono text-slate-600 text-xs md:text-sm">{{ cert.id.slice(0,8) }}...</div>
         </div>
       </div>
     </div>

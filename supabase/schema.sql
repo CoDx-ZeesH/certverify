@@ -96,3 +96,21 @@ $$ language plpgsql security definer;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
+
+-- STORAGE SETUP (Run this in Supabase SQL Editor if bucket is missing)
+insert into storage.buckets (id, name, public)
+values ('organization-logos', 'organization-logos', true)
+on conflict (id) do nothing;
+
+-- Storage Policies
+create policy "Logos are publicly accessible"
+  on storage.objects for select
+  using ( bucket_id = 'organization-logos' );
+
+create policy "Authenticated users can upload logos"
+  on storage.objects for insert
+  with check ( bucket_id = 'organization-logos' and auth.role() = 'authenticated' );
+
+create policy "Users can update their own logos" 
+  on storage.objects for update
+  using ( bucket_id = 'organization-logos' and auth.role() = 'authenticated' );

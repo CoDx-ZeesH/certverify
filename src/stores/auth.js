@@ -37,12 +37,16 @@ export const useAuthStore = defineStore('auth', () => {
     }
 
     async function signIn(email, password) {
-        const { error } = await supabase.auth.signInWithPassword({ email, password })
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password })
         if (error) throw error
+        if (data.user) {
+            user.value = data.user
+            await fetchProfile()
+        }
     }
 
     async function signUp(email, password, fullName) {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
             email,
             password,
             options: {
@@ -50,6 +54,10 @@ export const useAuthStore = defineStore('auth', () => {
             }
         })
         if (error) throw error
+        if (data.user) {
+            user.value = data.user
+            // Profile trigger handles creation, but we might want to fetch if session exists
+        }
     }
 
     async function signOut() {
